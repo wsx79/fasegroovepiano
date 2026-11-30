@@ -6,7 +6,7 @@ All notable changes to **Fase Groove Piano**, version by version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.34.0] — 2026-11-30
 
 - Swing follows the family's one table (the same values as Fase Groove Drums and Guitar; Afro 0.30).
 - The top voice avoids leaps of a fifth or more between chords.
