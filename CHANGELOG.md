@@ -6,7 +6,7 @@ All notable changes to **Fase Groove Piano**, version by version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.35.0] — 2026-11-30
 
 - The Afro Phrygian progression is labelled i - bII - bvii - i (Phrygian's seventh degree is minor).
 

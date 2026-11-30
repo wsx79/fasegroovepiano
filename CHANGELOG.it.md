@@ -6,7 +6,7 @@ Tutte le novità di **Fase Groove Piano**, versione per versione.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la numerazione
 [Semantic Versioning](https://semver.org/lang/it/).
 
-## [Unreleased]
+## [0.35.0] — 2026-11-30
 
 - La progressione Afro Phrygian si chiama i - bII - bvii - i (in frigio il settimo grado è minore).
 
