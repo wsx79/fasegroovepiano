@@ -902,6 +902,9 @@ private:
     std::vector<PianoRollView::ChordSpan> chordSpansFor (const sgk::GrooveSettings&, double length) const;
     void showRoll (bool);
     bool rollShown = true;
+    int presetKeyFor = -1;   // the preset id the progression key below belongs to
+    juce::String presetKey;   // the progression when that preset was selected
+    int fullScreenTipFor = -1;   // the full-screen state the tooltip was written for
     double rollLength = 8.0;
     void updatePianoRoll (const sgk::GrooveSettings&);
     // What you hear: the piano and / or the bass (lit = you hear it).

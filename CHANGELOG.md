@@ -6,6 +6,12 @@ All notable changes to **Fase Groove Piano**, version by version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- The BROWSE button forgets the preset name when the progression changes outside it (a host state, LINK, an automation): it kept showing the old one.
+- The full-screen tooltip is written only when the state changes (it was set on every tick).
+- Accessibility: buttons and knobs have names for screen readers (their tooltip or caption), and buttons are reachable with Tab again (a click still leaves the keyboard focus where it was, so the space bar keeps playing).
+
 ## [0.35.0] — 2026-11-30
 
 - The Afro Phrygian progression is labelled i - bII - bvii - i (Phrygian's seventh degree is minor).

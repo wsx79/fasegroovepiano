@@ -705,7 +705,7 @@ PianoRollView::PianoRollView()
         b->setColour (juce::TextButton::textColourOnId, Palette::background);
         b->setColour (juce::TextButton::textColourOffId, partColour (parts[i]));
         b->setConnectedEdges ((i > 0 ? juce::Button::ConnectedOnLeft : 0) | (i < 2 ? juce::Button::ConnectedOnRight : 0));
-        b->setWantsKeyboardFocus (false);
+        b->setMouseClickGrabsKeyboardFocus (false);
         const auto part = parts[i];
         b->onClick = [this, part] { showPart (part); };
         addAndMakeVisible (b);
@@ -2833,7 +2833,7 @@ PianoRollEditor::PianoRollEditor (FaseGroovePianoProcessor& p) : processor (p)
              &snapToggle, &snapButton, &quantizeButton, &hearPianoButton, &hearBassButton, &hearStringsButton,
              &zoomOut, &zoomIn, &fitButton, &followButton, &generatedButton, &closeButton, &helpButton })
     {
-        b->setWantsKeyboardFocus (false);
+        b->setMouseClickGrabsKeyboardFocus (false);
         addAndMakeVisible (b);
     }
 
@@ -4968,7 +4968,7 @@ FaseGroovePianoEditor::FaseGroovePianoEditor (FaseGroovePianoProcessor& p)
         for (auto* child : c.getChildren())
         {
             if (dynamic_cast<juce::Button*> (child) != nullptr)
-                child->setWantsKeyboardFocus (false);
+                child->setMouseClickGrabsKeyboardFocus (false);   // reachable with Tab, but a click leaves the focus where it was
             noButtonFocus (*child);
         }
     };
@@ -6088,7 +6088,11 @@ void FaseGroovePianoEditor::timerCallback()
         (rollEditor.isVisible() ? static_cast<juce::Component&> (rollEditor) : static_cast<juce::Component&> (*this)).grabKeyboardFocus();
 
     fullScreenButton.setToggleState (isFullScreen(), juce::dontSendNotification);
-    fullScreenButton.setTooltip (tr (isFullScreen() ? "Exit full screen" : "Full screen"));
+    if (const bool full = isFullScreen(); full != (fullScreenTipFor == 1))   // the tooltip only when the state changes
+    {
+        fullScreenTipFor = full ? 1 : 0;
+        fullScreenButton.setTooltip (tr (full ? "Exit full screen" : "Full screen"));
+    }
 
     // The playhead 30 times a second; the rest (chords, harmony, the groove) 10 times: much
     // less work while the plug-in is open.
@@ -6249,6 +6253,17 @@ void FaseGroovePianoEditor::timerCallback()
         applyViewMode();
 
     {
+        // A preset name stays only while the progression is the one it loaded: a host state, LINK or an
+        // automation that changes the chords clears it (the button kept showing the old progression).
+        {
+            const auto now = processor.currentSettings();
+            juce::String key; key << now.scale << ':' << now.progressionLength;
+            for (int i = 0; i < now.progressionLength && i < sgk::maxProgressionLength; ++i)
+                key << ',' << now.progression[(size_t) i] << '/' << now.freeChords[(size_t) i];
+            const int selected = presetBox.getSelectedId();
+            if (selected != presetKeyFor) { presetKeyFor = selected; presetKey = key; }
+            else if (selected > 0 && key != presetKey) { presetBox.setSelectedId (0, juce::dontSendNotification); presetKeyFor = 0; }
+        }
         const int preset = presetBox.getSelectedId() - 1;
         const auto& presets = sgk::progressionPresets();
         const juce::String text = juce::isPositiveAndBelow (preset, (int) presets.size())
