@@ -6,6 +6,10 @@ Tutte le novità di **Fase Groove Piano**, versione per versione.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la numerazione
 [Semantic Versioning](https://semver.org/lang/it/).
 
+## [Unreleased]
+
+- La progressione Afro Phrygian si chiama i - bII - bvii - i (in frigio il settimo grado è minore).
+
 ## [0.34.0] — 2026-11-30
 
 - Lo swing segue l'unica tabella della famiglia (gli stessi valori di Fase Groove Drums e Guitar; Afro 0.30).
