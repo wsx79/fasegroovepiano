@@ -500,21 +500,22 @@ namespace
 
 GenreRiffFeel genreRiffFeel (int genre) noexcept
 {
-    // Indexes follow grooveCategories(): piano house through dance stabs.
+    // Indexes follow grooveCategories(): piano house through dance stabs. The swing column is the one
+    // table the family shares (Fase Groove Drums genreSwing, Guitar genreSwing, Arranger).
     static const GenreRiffFeel feel[] {
         { 8, 2, 1, 0.45f, 0.48f },   // Piano House: upper-triad 9ths, offbeat
-        { 2, 2, 0, 0.28f, 0.72f },   // Soulful: rootless 9ths, a longer stab
-        { 2, 2, 1, 0.35f, 0.88f },   // Deep: rootless 9ths, held
-        { 3, 9, 0, 0.35f, 0.58f },   // Gospel: wide 13ths
-        { 0, 1, 1, 0.80f, 0.22f },   // Jackin': close 7ths, heavy swing, short
-        { 8, 1, 1, 0.65f, 0.28f },   // Jackin' Piano: upper triad, swung
+        { 2, 2, 0, 0.20f, 0.72f },   // Soulful: rootless 9ths, a longer stab
+        { 2, 2, 1, 0.50f, 0.88f },   // Deep: rootless 9ths, held
+        { 3, 9, 0, 0.30f, 0.58f },   // Gospel: wide 13ths
+        { 0, 1, 1, 0.72f, 0.22f },   // Jackin': close 7ths, heavy swing, short
+        { 8, 1, 1, 0.60f, 0.28f },   // Jackin' Piano: upper triad, swung
         { 2, 1, 1, 0.75f, 0.30f },   // Garage: swung, short
-        { 4, 1, 1, 0.35f, 0.50f },   // Afro: quartal
+        { 4, 1, 1, 0.30f, 0.50f },   // Afro: quartal
         { 0, 10, 0, 0.30f, 0.35f },  // Funky: #9 colour, 16ths
         { 7, 5, 0, 0.45f, 0.42f },   // '90s Piano House: octave triads, add9
-        { 2, 8, 1, 0.85f, 0.78f },   // Neo Soul: rootless 11ths, laid-back swing
-        { 3, 2, 1, 0.22f, 0.95f },   // Chill: wide 9ths, long gate
-        { 8, 0, 0, 0.12f, 0.22f },   // Dance Stabs: dry upper triads
+        { 2, 8, 1, 0.90f, 0.78f },   // Neo Soul: rootless 11ths, laid-back swing
+        { 3, 2, 1, 0.30f, 0.95f },   // Chill: wide 9ths, long gate
+        { 8, 0, 0, 0.10f, 0.22f },   // Dance Stabs: dry upper triads
     };
     const int n = (int) (sizeof (feel) / sizeof (*feel));
     if (genre < 0 || genre >= n)

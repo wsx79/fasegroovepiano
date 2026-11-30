@@ -8,11 +8,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+- Swing follows the family's one table (the same values as Fase Groove Drums and Guitar; Afro 0.30).
+- The top voice avoids leaps of a fifth or more between chords.
 - Borrowed chords are spelled flat whatever the key: Neapolitan Deep in A minor shows Bbmaj7 (it was A#maj7).
 - Harmonic major's iv (the gospel minor iv) plays m6: Fm6, not the rubbing Fm(maj7).
 - Two Afro bass lines at the end of the library, both leaving the four kicks to the kick drum: Afro Syncopation (..R. ..R5 ..R. .R.O) and Afro Tresillo. 26 lines.
 - Clave Stabs plays on the 3-2 son clave (its right hand doubled Afro House Keys).
-- A new "Afro & Latin" progression category at the end of the menu: Afro Vamp (i m9), Afro Minor Loop (i - VII - VI - VII), Afro Phrygian (i - bII - bVII - i), Afro Dorian (i - IV - VII - i). 116 progressions.
+- A new "Afro & Latin" progression category at the end of the menu: Afro Vamp (i m9), Afro Minor Loop (i - VII - VI - VII), Afro Phrygian (i - bII - bVII - i), Afro Dorian (i - IV - VII - i), Latin Harmonic (i - iv - V - i, harmonic minor). 117 progressions.
 
 ## [0.33.0] — 2026-11-28
 

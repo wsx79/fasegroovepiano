@@ -818,6 +818,7 @@ const std::vector<ProgressionPreset>& progressionPresets()
         { "Afro Minor Loop  i - VII - VI - VII",     2, { 0, 6, 5, 6 }, "Afro & Latin" },
         { "Afro Phrygian  i - bII - bVII - i",       5, { 0, 1, 6, 0 }, "Afro & Latin" },
         { "Afro Dorian  i - IV - VII - i",           1, { 0, 3, 6, 0 }, "Afro & Latin" },
+        { "Latin Harmonic  i - iv - V - i",          6, { 0, 3, 4, 0 }, "Afro & Latin" },   // harmonic minor: the major V of salsa and son
     };
 
     return presets;

@@ -8,11 +8,13 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la n
 
 ## [Unreleased]
 
+- Lo swing segue l'unica tabella della famiglia (gli stessi valori di Fase Groove Drums e Guitar; Afro 0.30).
+- La voce più alta evita i salti di quinta o più tra un accordo e l'altro.
 - Gli accordi presi in prestito si scrivono con il bemolle in qualsiasi tonalità: Neapolitan Deep in La minore mostra Bbmaj7 (era A#maj7).
 - Il iv della maggiore armonica (il iv minore del gospel) suona m6: Fm6, non il ruvido Fm(maj7).
 - Due linee di basso Afro in fondo alla libreria, che lasciano le quattro casse alla cassa: Afro Syncopation (..R. ..R5 ..R. .R.O) e Afro Tresillo. 26 linee.
 - Clave Stabs suona sulla clave son 3-2 (la mano destra ricalcava Afro House Keys).
-- Nuova categoria di progressioni "Afro & Latin" in fondo al menu: Afro Vamp (i m9), Afro Minor Loop (i - VII - VI - VII), Afro Phrygian (i - bII - bVII - i), Afro Dorian (i - IV - VII - i). 116 progressioni.
+- Nuova categoria di progressioni "Afro & Latin" in fondo al menu: Afro Vamp (i m9), Afro Minor Loop (i - VII - VI - VII), Afro Phrygian (i - bII - bVII - i), Afro Dorian (i - IV - VII - i), Latin Harmonic (i - iv - V - i, minore armonica). 117 progressioni.
 
 ## [0.33.0] — 2026-11-28
 

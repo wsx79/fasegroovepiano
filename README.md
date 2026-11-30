@@ -44,7 +44,7 @@ Rhodes or synth.
 - 🎛️ **Voicings:** Close, Drop 2, Drop 2+4, Rootless, Shell, Wide (two hands), Quartal, Octave triads (disco), Upper triad (house stab), Spread 10ths, Open 5ths (deep pad), with
   automatic voice leading.
 - ↗️ **Approach chords:** the gospel half-step slide into every chord change (from above or below).
-- 🔁 **Progressions:** 1–8 chords, 116 presets in a menu grouped by style (including circle-of-fifths and chromatic, borrowed-chord progressions) and
+- 🔁 **Progressions:** 1–8 chords, 117 presets in a menu grouped by style (including circle-of-fifths and chromatic, borrowed-chord progressions) and
   **DICE** for random but musical progressions.
 - ⭕ Interactive **circle of fifths**: the chords of the scale with their numerals, your progression as numbered dots joined by soft curves, drag the dots to change chords (even outside the scale).
 - 🌈 **Harmony colours:** chords and chord changes coloured by how well they sound together (green = great, grey = clashes).

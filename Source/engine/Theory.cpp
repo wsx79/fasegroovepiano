@@ -846,7 +846,8 @@ VoicedChord voiceChord (const Chord& chord, Voicing voicing, int centre,
         if (previousRightHand != nullptr && previousRightHand->size > 0)
         {
             cost += movement (c, *previousRightHand) + 0.5 * movement (*previousRightHand, c);
-            cost += 0.35 * std::abs (c.highest() - previousRightHand->highest());
+            const int leap = std::abs (c.highest() - previousRightHand->highest());
+            cost += 0.35 * leap + 1.2 * std::max (0, leap - 4);   // a leap of a 5th or more in the top voice is heard as a jump
         }
 
         // Top line: steer the highest note towards the melody note asked for.
