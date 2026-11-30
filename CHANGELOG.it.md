@@ -10,7 +10,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la n
 
 - Il pulsante BROWSE dimentica il nome del preset quando la progressione cambia da fuori (stato dall'host, LINK, automazione): continuava a mostrare quello vecchio.
 - Il tooltip dello schermo intero si aggiorna solo quando lo stato cambia (veniva reimpostato a ogni tick).
-- Accessibilità: pulsanti e manopole hanno un nome per i lettori di schermo (il loro tooltip o la didascalia) e i pulsanti si raggiungono di nuovo con Tab (un click lascia il focus dov'era, quindi la barra spaziatrice continua a fare play).
+- I pulsanti si raggiungono di nuovo con Tab (un click lascia il focus dov'era, quindi la barra spaziatrice continua a fare play).
 
 ## [0.35.0] — 2026-11-30
 
