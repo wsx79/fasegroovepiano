@@ -74,7 +74,7 @@ Rhodes or synth.
 - 🧬 **Musical DNA:** one click = one step more soulful, funkier, more minimal, more energetic or more sophisticated.
 - 🔀 **Groove morph** from your groove to another one, and a **song arrangement** with a new variation per section and one .mid per section.
 - 🆎 **Voicing Coach:** compare two voicings of your progression (range, voice movement, top line) and switch between them while it plays.
-- 🎸 **Bass line library:** 24 disco, funky, house, deep, garage and soulful lines, each with its own rhythm, approach notes and dead notes, following your chords.
+- 🎸 **Bass line library:** 26 disco, funky, house, deep, garage, soulful and afro lines, each with its own rhythm, approach notes and dead notes, following your chords.
 - 🔎 **MIDI analyzer:** drop a .mid file and it estimates key, chords and chord length, then loads them as the progression.
 - 🔄 **Variations** every 4 or 8 bars, grooves of 1, 2 or 4 bars, **walking** and
   **syncopated-octave** bass, and an automatic crescendo in the build-up.

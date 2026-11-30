@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Borrowed chords are spelled flat whatever the key: Neapolitan Deep in A minor shows Bbmaj7 (it was A#maj7).
 - A minor chord whose scale 7th is major (harmonic major's iv, melodic minor's i) plays m6 where the scale has the major 6th: the gospel iv is Fm6, not the rubbing Fm(maj7).
+- Two Afro bass lines at the end of the library, both leaving the four kicks to the kick drum: Afro Syncopation (..R. ..R5 ..R. .R.O) and Afro Tresillo. 26 lines.
 - Clave Stabs plays on the 3-2 son clave (its right hand doubled Afro House Keys).
 - A new "Afro & Latin" progression category at the end of the menu: Afro Vamp (i m9), Afro Minor Loop (i - VII - VI - VII), Afro Phrygian (i - bII - bVII - i), Afro Dorian (i - IV - VII - i). 116 progressions.
 

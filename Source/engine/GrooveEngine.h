@@ -101,7 +101,7 @@ const char* fillStyleName (int style) noexcept;
     of the library (each one its own rhythm and notes). */
 constexpr int numBassPatternModes = 7;
 constexpr int numClassicBassLines = 12;   // the first lines of the library (modes 7..18)
-constexpr int numExtraBassLines = 12;     // appended later, after the "own rhythm" mode
+constexpr int numExtraBassLines = 14;     // appended later, after the "own rhythm" mode
 constexpr int numBassLines = numClassicBassLines + numExtraBassLines;
 /** Appended after the first bass lines (saved projects keep their mode): the piano-stab bass on the
     bass row's own rhythm (what RND PIANO switches to, so the bass doesn't change with the piano). */

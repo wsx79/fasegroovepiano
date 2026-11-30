@@ -75,7 +75,7 @@ guida e lo **trascini nella DAW come clip MIDI**, per suonarlo col tuo piano, Rh
 - 🧬 **Musical DNA:** un clic = un passo più soulful, più funky, più minimale, più energico o più raffinato.
 - 🔀 **Morphing** dal tuo groove a un altro, e **arrangiamento del brano** con una variazione per sezione e un .mid per sezione.
 - 🆎 **Voicing Coach:** confronta due voicing della tua progressione (estensione, movimento delle voci, linea in alto) e passa dall'uno all'altro mentre suona.
-- 🎸 **Libreria di linee di basso:** 24 linee disco, funky, house, deep, garage e soulful, ognuna col suo ritmo, con note di passaggio e note stoppate, che seguono i tuoi accordi.
+- 🎸 **Libreria di linee di basso:** 26 linee disco, funky, house, deep, garage, soulful e afro, ognuna col suo ritmo, con note di passaggio e note stoppate, che seguono i tuoi accordi.
 - 🔎 **Analizzatore MIDI:** trascina un file .mid e stima tonalità, accordi e durata degli accordi, poi li carica come progressione.
 - 🔄 **Variazioni** ogni 4 o 8 battute, groove da 1, 2 o 4 battute, basso **walking** e a
   **ottave sincopate**, e crescendo automatico nel build-up.

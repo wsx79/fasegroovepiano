@@ -10,6 +10,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la n
 
 - Gli accordi presi in prestito si scrivono con il bemolle in qualsiasi tonalità: Neapolitan Deep in La minore mostra Bbmaj7 (era A#maj7).
 - Un accordo minore con la 7ª maggiore nella scala (il iv della maggiore armonica, il i della minore melodica) suona m6 dove la scala ha la 6ª maggiore: il iv gospel è Fm6, non il ruvido Fm(maj7).
+- Due linee di basso Afro in fondo alla libreria, che lasciano le quattro casse alla cassa: Afro Syncopation (..R. ..R5 ..R. .R.O) e Afro Tresillo. 26 linee.
 - Clave Stabs suona sulla clave son 3-2 (la mano destra ricalcava Afro House Keys).
 - Nuova categoria di progressioni "Afro & Latin" in fondo al menu: Afro Vamp (i m9), Afro Minor Loop (i - VII - VI - VII), Afro Phrygian (i - bII - bVII - i), Afro Dorian (i - IV - VII - i). 116 progressioni.
 

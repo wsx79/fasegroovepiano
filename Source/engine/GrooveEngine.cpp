@@ -1005,6 +1005,9 @@ const std::vector<BassLine>& bassLines()
         { "Nu Disco Arpeggio",       "Disco",   compact ("R.3. 5.O. R.3. 5.O. R.3. 5.O. 7.5. 3.A.") },
         { "Funky Octave Skip",       "Funky",   compact ("R..O G.R. O.GR .O.. R..O G.R. O.GR 5.SA") },
         { "Soulful Hold & Push",     "Soulful", compact ("R==. ...5 R==. ..O. R==. ...5 6==. ..A.") },
+        // Afro house: lines that leave the four kicks to the kick drum
+        { "Afro Syncopation",        "Afro",    compact ("..R. ..R5 ..R. .R.O ..R. ..R5 ..R. .5.A") },
+        { "Afro Tresillo",           "Afro",    compact ("R..R ..R. ...R ..5. R..R ..R. ...R .7A.") },
     };
     return lines;
 }
