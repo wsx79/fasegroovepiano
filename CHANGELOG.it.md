@@ -6,7 +6,7 @@ Tutte le novità di **Fase Groove Piano**, versione per versione.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la numerazione
 [Semantic Versioning](https://semver.org/lang/it/).
 
-## [Unreleased]
+## [0.36.0] — 2026-11-30
 
 - Il pulsante BROWSE dimentica il nome del preset quando la progressione cambia da fuori (stato dall'host, LINK, automazione): continuava a mostrare quello vecchio.
 - Il tooltip dello schermo intero si aggiorna solo quando lo stato cambia (veniva reimpostato a ogni tick).
