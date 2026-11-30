@@ -229,9 +229,9 @@ Chord buildChord (int keyRoot, int scale, int degree, Extension ext) noexcept
     if (wantsSeventh)
         c.seventh = above (6) % 12;
 
-    // A minor chord whose scale 7th is major (harmonic major's iv, melodic minor's i) plays m6 where the
-    // scale has the major 6th: the m(maj7) rubs in a house voicing, the m6 is the gospel / soul colour.
-    if (wantsSeventh && c.third == 3 && c.fifth == 7 && c.seventh == 11 && above (5) % 12 == 9 && ext != Extension::alteredDominant)
+    // Harmonic major's iv (the gospel minor iv) plays m6: its scale 7th is major and the m(maj7) rubs in a
+    // house voicing; the m6 is the gospel / soul colour. (Melodic and harmonic minor keep their i m(maj7).)
+    if (wantsSeventh && mod (scale, numScales) == 9 && c.third == 3 && c.fifth == 7 && c.seventh == 11 && above (5) % 12 == 9 && ext != Extension::alteredDominant)
     {
         c.seventh = -1;
         c.sixth = 9;
