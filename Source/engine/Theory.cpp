@@ -229,6 +229,14 @@ Chord buildChord (int keyRoot, int scale, int degree, Extension ext) noexcept
     if (wantsSeventh)
         c.seventh = above (6) % 12;
 
+    // A minor chord whose scale 7th is major (harmonic major's iv, melodic minor's i) plays m6 where the
+    // scale has the major 6th: the m(maj7) rubs in a house voicing, the m6 is the gospel / soul colour.
+    if (wantsSeventh && c.third == 3 && c.fifth == 7 && c.seventh == 11 && above (5) % 12 == 9 && ext != Extension::alteredDominant)
+    {
+        c.seventh = -1;
+        c.sixth = 9;
+    }
+
     // Gospel / soulful dominant on degree V, whatever the scale says.
     const bool alteredV = ext == Extension::alteredDominant && degree == 4 && s[4] == 7;
     if (alteredV)
@@ -313,7 +321,21 @@ Chord buildChord (int keyRoot, int scale, int degree, Extension ext) noexcept
 
 std::string chordName (const Chord& c, int keyRoot, int scale)
 {
-    const std::string root = keyRoot < 0 ? noteName (c.rootPc) : spelledNote (c.rootPc, keyRoot, scale);
+    // A borrowed root (bII, bIII, bVI, bVII) is spelled flat whatever the key: Bbmaj7 in A minor, not A#maj7.
+    auto spell = [&] () -> std::string
+    {
+        if (keyRoot < 0) return noteName (c.rootPc);
+        const int interval = mod (c.rootPc - keyRoot, 12);
+        const auto& s = scaleIntervals (scale);
+        const bool inScale = std::find (s.begin(), s.end(), interval) != s.end();
+        if (! inScale && (interval == 1 || interval == 3 || interval == 8 || interval == 10))
+        {
+            static const char* const flat[12] { "C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B" };
+            return flat[c.rootPc];
+        }
+        return spelledNote (c.rootPc, keyRoot, scale);
+    };
+    const std::string root = spell();
 
     if (c.suspended)
     {

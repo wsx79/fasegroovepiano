@@ -6,6 +6,13 @@ All notable changes to **Fase Groove Piano**, version by version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- Borrowed chords are spelled flat whatever the key: Neapolitan Deep in A minor shows Bbmaj7 (it was A#maj7).
+- A minor chord whose scale 7th is major (harmonic major's iv, melodic minor's i) plays m6 where the scale has the major 6th: the gospel iv is Fm6, not the rubbing Fm(maj7).
+- Clave Stabs plays on the 3-2 son clave (its right hand doubled Afro House Keys).
+- A new "Afro & Latin" progression category at the end of the menu: Afro Vamp (i m9), Afro Minor Loop (i - VII - VI - VII), Afro Phrygian (i - bII - bVII - i), Afro Dorian (i - IV - VII - i). 116 progressions.
+
 ## [0.33.0] — 2026-11-28
 
 - Note names with their octave (keyboard, range, piano roll) follow the key signature too (C#4 in A major, not Db4).

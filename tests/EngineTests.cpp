@@ -64,8 +64,10 @@ static void testChordNames()
     checkName (A, 2, 4, Extension::alteredDominant, "E7(b9)(b13)");
     checkName (A, 1, 0, Extension::alteredDominant, "Am9");
     checkName (C, 10, 0, Extension::seventh, "C7");       // Lydian dominant
-    checkName (C, 9, 3, Extension::seventh,  "Fm(maj7)"); // Harmonic major iv
+    checkName (C, 9, 3, Extension::seventh,  "Fm6");      // Harmonic major iv: m6, not the rubbing m(maj7)
     checkName (C, 11, 6, Extension::seventh, "Bb7");      // Mixolydian b6 bVII
+    CHECK (chordName (buildChord (10, 0, 0, Extension::seventh), 9, 2) == "Bbmaj7");   // bII in A minor (Neapolitan Deep): flat, not A#maj7
+    CHECK (chordName (buildChord (A, 2, 0, Extension::seventh), A, 2) == "Am7");
     CHECK (romanNumeral (4, buildChord (C, 0, 4, Extension::sus)) == "Vsus");
     checkName (C, 0, 2, Extension::eleventh, "Em7(11)");
     checkName (C, 0, 6, Extension::seventh,  "Bm7b5");
