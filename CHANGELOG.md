@@ -6,6 +6,10 @@ All notable changes to **Fase Groove Piano**, version by version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- Accessibility: buttons and knobs have names for screen readers (their tooltip or caption), from the shared module.
+
 ## [0.36.0] — 2026-11-30
 
 - The BROWSE button forgets the preset name when the progression changes outside it (a host state, LINK, an automation): it kept showing the old one.
