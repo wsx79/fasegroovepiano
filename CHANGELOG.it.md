@@ -6,7 +6,7 @@ Tutte le novità di **Fase Groove Piano**, versione per versione.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la numerazione
 [Semantic Versioning](https://semver.org/lang/it/).
 
-## [Unreleased]
+## [0.39.0] — 2026-12-11
 
 - Il build-up suona al livello della sezione con un leggero crescendo (partiva dal 72% della velocity, e la sezione dal 90%): un lift abbassa l'energia, mai il volume.
 
