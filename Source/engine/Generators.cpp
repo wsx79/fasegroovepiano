@@ -563,62 +563,82 @@ GroovePattern makeRandomPattern (std::uint32_t seed, float densityIn, int genre)
     static const char* const soulful[] {
         "x=.. ..x. x=.. ....", "x=.. .... ..x. ....", "x... ..x. x=.. ..x.", "x=.. ...x ..x. ....",
         "x... .... x=.. ..x.", "x=.. ..x. .... ..x.", "x=.. ..x. .... x...", "x=.. .... x... ..x.",
+        "x... x=.. ..x. ....", "..x= .... x... ..x.", "x=.. .x.. ..x. ....", "x... .... x... .x.=",
+        ".... x=.. ..x. ..x.", "x=.. ..x. ..x= ....", "x... ..x. ..x. ..x.", "x=.. .... .... x=..",
     };
     static const char* const deep[] {
         "x=== .... .... ....", "x=== .... ..x. ....", "x=.. .... x=.. ....", "x=== ..x. .... ....",
         "x=.. .... .... ..x.", "..x= .... x=.. ....", "x=== .... .x.. ....", ".... x=== .... ....",
+        "x=== ==== .... ..x.", ".... ..x= ==== ....", "x=.. ..x= .... ....", "x=== .... ...x ....",
+        "..x= .... .... x=..", "x=.. .... ..x= ....", ".... .... x=== ....", "x=== ==.. ..x. ....",
     };
     static const char* const gospel[] {
         "x..x ..x. x... ..x.", "x.x. ..x. x..x ....", "x... ..x. x.x. ..x.", "x..x .... x... ..x.",
         "x.x. x... ..x. ..x.", "x... x..x ..x. ....", "x..x ..x. x.x. ....", "x... ..x. x... x..x",
+        "x=.. x... ..x. x...", "x... x.x. x... ..x.", "..x. x..x ..x. x...", "x..x x... x..x ....",
+        "x... ..x. ..x. x.x.", "x.x. x.x. ..x. ....", "x=.. ..x. x... x..x", "x... x... ..xx ..x.",
     };
     static const char* const jackin[] {
         "x.x. ..x. x..x .x..", "x..x .x.x ..x. x..x", ".x.x x..x .x.. x.x.", "x.xx ..x. x.x. .xx.",
         "x..x .x.. x.x. ..x.", ".x.x ..xx x..x .x.x", "x.x. .x.x x..x ..x.", "x..x x.x. .x.x x..x",
+        "x... ..x. ..x. ....", ".... x... .... x...", "x.x. .... x.x. ....", "..x. ..x. ..x. ..x.",
+        "x... .... ..xx ....", ".x.. .x.. .x.. ..x.", "x..x .... x... ....", "..xx .... ..x. .x..",
     };
     static const char* const jackinPiano[] {
         "x... ..x. x.xx ..x.", "x..x ..x. .x.x ..x.", "x... .x.x ..x. x..x", "x..x ..x. x... .x.x",
         "..x. x..x ..x. .x..", "x... ..xx ..x. x..x", "x..x .x.. ..x. x.x.", "x.x. ..x. x..x ..x.",
+        "x... .... x... ..x.", "..x. ..x. x... ....", "x=.. ..x. .... ..x.", ".... x..x .... x...",
+        "x.x. .... ..x. ....", "x... x... ..x. .x..", "..x. .... x..x ....", "x... ..x. ..x. ..x.",
     };
     static const char* const garage[] {
         "x... ...x ..x. ....", "x... .... ..x. ...x", "x..x .... ..x. ....", "x... .... .x.. ...x",
         "x... ...x .... ..x.", "x..x .... ...x ....", "x... .... ..x. .x..", "x... ..x. .... ...x",
+        ".... x... ...x ....", "x... ..x. ...x ..x.", "..x. ...x .... x...", "x..x ...x .... ....",
+        "x... .x.. ...x ....", ".... ..x. x... ...x", "x... ...x .x.. ....", "..x. .... ...x ..x.",
     };
     static const char* const afroTail[] {
         "x..x..x.", "x...x...", ".x.x..x.", "x..x....", "..x.x..x", "x.x..x..", "....x..x", "x..x.x..",
+        "..x...x.", ".x..x...", "x....x..", "...x..x.", "x.x.....", "....x.x.", ".x....x.", "..x.x...",
     };
     static const char* const funky[] {
         "x.x. .x.x x..x .x.x", ".x.x x.x. .xx. x.x.", "x..x .x.x ..xx .x..", ".xx. x..x .x.x x..x",
         "x.xx ..x. .x.x x.x.", ".x.. x.xx .x.x ..xx", "x..x .xx. x.x. .x.x", ".x.x ..x. x.xx .x.x",
+        "x.x. x.x. ..x. x.x.", "..x. .x.x x... .x.x", "x... .x.x ..x. .xx.", ".x.x .x.. x.x. ..x.",
+        "x.xx .x.. x.xx ....", "..x. x.x. .x.x x...", "x..x ..x. .x.. x.x.", ".x.. x..x .x.x ..x.",
     };
     static const char* const neo[] {
         "x=.. .x.. .... ....", "x=.. .... ..x. ...x", ".... ..x. x=.. ...x", "x=.. .... .x.. ....",
         "x... ..x= .... ...x", "..x. x=.. .... .x..", "x=.. ...x ..x. ....", ".... .x.. x=.. ..x.",
+        ".... x=.. .... ..x.", "x=.. ..x. .... .x..", "..x= .... ...x ....", "x... .... x=.. ....",
+        ".x.. ..x= .... ....", "x=.. .... ...x ..x.", ".... ..x. ...x x=..", "x... ..x= .... .x..",
     };
     static const char* const chill[] {
         "x=== ==== .... ....", "x=== .... x=== ....", "x=== ..x= .... ....", "x=== .... .... ..x=",
         "x=.. ..x. x=.. ....", "..x= ==== .... ....", ".... x=== ==== ....", "x=== ==== ..x. ....",
+        ".... x=== ==== ..x.", ".x== ==== x=== ....", "x=== .... .... x===", "..x= ==== .x== ....",
+        "x=== ...x ==== ....", ".... ..x= ==== x...", "x=== .x== .... ....", "...x ==== ..x= ....",
     };
 
     std::string right;
     switch (genre)
     {
-        case 1: right = twoBars (soulful, 8, seed); break;
-        case 2: right = twoBars (deep, 8, seed); break;
-        case 3: right = twoBars (gospel, 8, seed); break;
-        case 4: right = twoBars (jackin, 8, seed); break;
-        case 5: right = twoBars (jackinPiano, 8, seed); break;
-        case 6: right = twoBars (garage, 8, seed); break;
+        // sixteen one-bar figures per genre (eight before): two from them make the two-bar figure
+        case 1: right = twoBars (soulful, 16, seed); break;
+        case 2: right = twoBars (deep, 16, seed); break;
+        case 3: right = twoBars (gospel, 16, seed); break;
+        case 4: right = twoBars (jackin, 16, seed); break;
+        case 5: right = twoBars (jackinPiano, 16, seed); break;
+        case 6: right = twoBars (garage, 16, seed); break;
         case 7:
         {
-            const int a = (int) (seed % 8u);
-            const int b = (int) ((seed / 8u) % 8u);
+            const int a = (int) (seed % 16u);
+            const int b = (int) ((seed / 16u) % 16u);
             right = std::string ("x..x..x.") + packBar (afroTail[a]) + "x..x..x." + packBar (afroTail[b]);
             break;
         }
-        case 8: right = twoBars (funky, 8, seed); break;
-        case 10: right = twoBars (neo, 8, seed); break;
-        case 11: right = twoBars (chill, 8, seed); break;
+        case 8: right = twoBars (funky, 16, seed); break;
+        case 10: right = twoBars (neo, 16, seed); break;
+        case 11: right = twoBars (chill, 16, seed); break;
         default: return makeRandomPattern (seed, densityIn);
     }
 

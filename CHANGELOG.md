@@ -6,6 +6,10 @@ All notable changes to **Fase Groove Piano**, version by version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- NEW GROOVE writes from twice the figures: sixteen one-bar figures per genre (Soulful, Deep, Gospel, Jackin', Jackin' Piano, Garage, Funky, Neo Soul, Chill) and sixteen Afro tails, with rests, pick-ups and answers (two takes of a genre shared one small vocabulary).
+
 ## [0.37.0] — 2026-12-04
 
 - Accessibility: buttons and knobs have names for screen readers (their tooltip or caption), from the shared module.

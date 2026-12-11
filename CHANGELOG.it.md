@@ -6,6 +6,10 @@ Tutte le novità di **Fase Groove Piano**, versione per versione.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la numerazione
 [Semantic Versioning](https://semver.org/lang/it/).
 
+## [Unreleased]
+
+- NEW GROOVE scrive da un numero doppio di figure: sedici figure da una battuta per genere (Soulful, Deep, Gospel, Jackin', Jackin' Piano, Garage, Funky, Neo Soul, Chill) e sedici code Afro, con pause, pick-up e risposte (due take dello stesso genere pescavano da un vocabolario piccolo).
+
 ## [0.37.0] — 2026-12-04
 
 - Accessibilità: pulsanti e manopole hanno un nome per i lettori di schermo (il loro tooltip o la didascalia), dal modulo comune.
