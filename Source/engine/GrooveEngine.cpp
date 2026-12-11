@@ -1648,7 +1648,7 @@ void GrooveEngine::collectStep (long long step, const GrooveSettings& s, const G
 
         double v = level * scale * sectionVelocityScale (s.section) * evolveLift;
         if (s.section == Section::buildup)   // crescendo through the build-up
-            v *= 0.72 + 0.4 * (double) pos / (double) std::max (1, pattern.length() - 1);
+            v *= 0.97 + 0.06 * (double) pos / (double) std::max (1, pattern.length() - 1);   // a slight crescendo: the level never dips (it started at 0.72)
         v += amount * 18.0 * (noise (step, seedSalt + salt + 7) - 0.5) * 2.0;
         return std::clamp ((int) std::lround (v), 1, 127);
     };

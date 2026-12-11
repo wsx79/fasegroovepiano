@@ -6,6 +6,10 @@ Tutte le novità di **Fase Groove Piano**, versione per versione.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la numerazione
 [Semantic Versioning](https://semver.org/lang/it/).
 
+## [Unreleased]
+
+- Il build-up suona al livello della sezione con un leggero crescendo (partiva dal 72% della velocity, e la sezione dal 90%): un lift abbassa l'energia, mai il volume.
+
 ## [0.38.0] — 2026-12-11
 
 - NEW GROOVE scrive da un numero doppio di figure: sedici figure da una battuta per genere (Soulful, Deep, Gospel, Jackin', Jackin' Piano, Garage, Funky, Neo Soul, Chill) e sedici code Afro, con pause, pick-up e risposte (due take dello stesso genere pescavano da un vocabolario piccolo).

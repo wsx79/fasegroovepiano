@@ -6,6 +6,10 @@ All notable changes to **Fase Groove Piano**, version by version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- A build-up plays at the section's level with a slight crescendo (it started at 0.72 of the velocity, and the section at 0.9): a lift lowers the energy, never the level.
+
 ## [0.38.0] — 2026-12-11
 
 - NEW GROOVE writes from twice the figures: sixteen one-bar figures per genre (Soulful, Deep, Gospel, Jackin', Jackin' Piano, Garage, Funky, Neo Soul, Chill) and sixteen Afro tails, with rests, pick-ups and answers (two takes of a genre shared one small vocabulary).

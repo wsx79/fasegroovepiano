@@ -113,7 +113,7 @@ double sectionVelocityScale (Section section) noexcept
     {
         case Section::intro:     return 0.8;
         case Section::breakdown: return 0.72;
-        case Section::buildup:   return 0.9;
+        case Section::buildup:   return 1.0;   // a lift lowers the energy, never the level (0.9 sounded like a fader)
         case Section::drop:      return 1.1;
         case Section::outro:     return 0.8;
         case Section::main:
