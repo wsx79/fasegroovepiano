@@ -208,6 +208,9 @@ struct GrooveSettings
     ApproachStyle approach = ApproachStyle::off;
     TopLine topLine = TopLine::automatic;
     std::array<int, maxProgressionLength> inversions {};   // per slot, -3..3
+    // Per slot: -1 plays `extension`, else that Extension: a progression colours each chord on its own
+    // (a maj9 tonic, a m11 ii, a 13 on the V). The section still lightens or fills it.
+    std::array<int, maxProgressionLength> slotExtensions { -1, -1, -1, -1, -1, -1, -1, -1 };
     int variationEvery = 0;                // 0 = off, else every 4 or 8 bars the last bar varies
     int evolveBars = 0;                    // 0 = off, else the groove grows over 8 or 16 bars (see GrooveEngine)
     int rangeLow = 24, rangeHigh = 108;    // the chords' range: their notes are kept between these
@@ -354,6 +357,9 @@ public:
     /** Chord (and its voicing) for every slot of the progression, voice-led in order. */
     /** The extension a song section plays: lighter in the intro / outro, fuller in the drop. */
     static Extension sectionExtension (const GrooveSettings& s) noexcept;
+    /** The same for one slot: its own extension (slotExtensions) when it has one. */
+    static Extension sectionExtension (const GrooveSettings& s, int slot) noexcept;
+    static Extension colourForSection (Extension, Section) noexcept;
 
     static void voiceProgression (const GrooveSettings& s,
                                   std::array<Chord, maxProgressionLength>& chords,
