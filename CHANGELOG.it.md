@@ -6,6 +6,11 @@ Tutte le novità di **Fase Groove Piano**, versione per versione.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la numerazione
 [Semantic Versioning](https://semver.org/lang/it/).
 
+## [0.40.0] — 2026-12-17
+
+- Un riff casuale estrae le sue battute in un ordine fisso, così ogni build suona lo stesso riff con lo stesso seme (le build per macOS suonavano riff diversi da Linux e Windows).
+- JUCE 8.0.18-security: protezione contro file audio e immagini malformati, input non validi da host VST3, AU e altri, voci ZIP attraverso link simbolici, JSON, XML e stati salvati annidati troppo a fondo, overflow con stringhe e buffer molto grandi.
+
 ## [0.39.0] — 2026-12-11
 
 - Il build-up suona al livello della sezione con un leggero crescendo (partiva dal 72% della velocity, e la sezione dal 90%): un lift abbassa l'energia, mai il volume.

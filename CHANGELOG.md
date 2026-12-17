@@ -6,6 +6,11 @@ All notable changes to **Fase Groove Piano**, version by version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.40.0] — 2026-12-17
+
+- A random riff draws its beats in a fixed order, so every build plays the same riff from the same seed (macOS builds played other riffs than Linux and Windows).
+- JUCE 8.0.18-security: protection against malformed audio and image files, invalid input from VST3, AU and other hosts, ZIP entries through symbolic links, deeply nested JSON, XML and saved state, and overflows with very large strings and buffers.
+
 ## [0.39.0] — 2026-12-11
 
 - A build-up plays at the section's level with a slight crescendo (it started at 0.72 of the velocity, and the section at 0.9): a lift lowers the energy, never the level.
