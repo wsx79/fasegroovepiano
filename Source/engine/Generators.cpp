@@ -715,7 +715,10 @@ GroovePattern makeRandomPatternRaw (std::uint32_t seed, float densityIn)
     {
         for (int attempt = 0; attempt < 16; ++attempt)
         {
-            const auto half = pickCell() + pickCell();
+            // Drawn in a fixed order (the operands of + have none): the second beat first, as
+            // the riffs have always been drawn, so every compiler plays the same riff.
+            const auto second = pickCell();
+            const auto half = pickCell() + second;
             const int hits = countIn (half);
             if (hits >= 1 && hits <= 6)
                 return half;
