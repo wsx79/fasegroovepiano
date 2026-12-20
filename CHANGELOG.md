@@ -6,6 +6,10 @@ All notable changes to **Fase Groove Piano**, version by version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- The riff generator knows three more genre rows, outside the groove menu (used by Fase Groove Arranger): Latin House (a two-bar montuno, a tumbao bass, octave triads), Techno (one dry offbeat stab, an offbeat bass roll) and Electro House (stabs and bass in 3-3-2). The menu and every existing riff stay as they were.
+
 ## [0.40.0] — 2026-12-17
 
 - A random riff draws its beats in a fixed order, so every build plays the same riff from the same seed (macOS builds played other riffs than Linux and Windows).

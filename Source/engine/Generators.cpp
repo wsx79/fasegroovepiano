@@ -346,7 +346,7 @@ namespace
         Every choice comes from the seed, so the same seed and genre give the same riff. */
     void shapeGenreRiff (GroovePattern& p, int genre, std::uint32_t seed, double density)
     {
-        enum { soulful = 1, deep, gospel, jackin, jackinPiano, garage, afro, funky, neo = 10, chill };
+        enum { soulful = 1, deep, gospel, jackin, jackinPiano, garage, afro, funky, neo = 10, chill, latin = latinHouseRow, techno, electro };
         Random rng (seed * 0x9E3779B1u + (std::uint32_t) genre * 0x85EBCA6Bu + 0x2545F491u);
 
         auto& r = p.rightHand;
@@ -355,7 +355,7 @@ namespace
             return;
 
         // Genres that stab and never hold (their grids carry no '=').
-        const bool stabbed = genre == jackin || genre == jackinPiano || genre == garage || genre == funky;
+        const bool stabbed = genre == jackin || genre == jackinPiano || genre == garage || genre == funky || genre == latin || genre == techno || genre == electro;
         auto hits = [&] { return (int) std::count_if (r.begin(), r.end(), isHit); };
         auto inHold = [&] (int i) { return i > 0 && r[(size_t) i - 1] == '='; };
         auto tresilloStep = [] (int i) { const int k = i % 16; return k == 0 || k == 3 || k == 6; };
@@ -436,6 +436,8 @@ namespace
                 case gospel:  lean = i % 8 == 4 ? 0.55 : 0.0; break;                     // the backbeat
                 case garage:  lean = i % 2 == 1 ? 0.5 : i % 4 == 2 ? 0.3 : 0.0; break;   // the skipped 16th, the offbeat
                 case afro:    lean = tresilloStep (i) ? 0.5 : 0.0; break;                // the tresillo
+                case latin:   lean = i % 4 == 2 || i % 4 == 3 ? 0.35 : 0.0; break;       // the montuno's anticipations
+                case electro: lean = i % 8 == 3 || i % 8 == 6 ? 0.45 : 0.0; break;       // 3-3-2
                 case soulful: case neo: lean = i % 4 == 2 ? 0.2 : 0.0; break;
                 case deep: case chill: lean = i % 8 == 0 ? 0.35 : 0.0; break;            // a chord on 1 or 3
                 default: break;
@@ -452,7 +454,7 @@ namespace
             case jackin: ghost = 0.25; break;
             case jackinPiano: case gospel: ghost = 0.18; break;
             case neo: ghost = 0.12; break;
-            case afro: case soulful: ghost = 0.08; break;
+            case afro: case soulful: case latin: ghost = 0.08; break;
             default: break;
         }
         ghost *= 0.5 + density;
@@ -476,6 +478,10 @@ namespace
             {},
             { "x=....x...x.....", "x=.......x..x...", "x==....x..x.....", "x.......x=...x.." },
             { "x===....x===....", "x=======........", "x===......x=....", "x=======...x=...", "x===...x=......." },
+            {},
+            { "......x.....x...", "...x..x.....x...", "......x...x.x...", "x.....x.....x..." },   // Latin: the tumbao (2& and 4)
+            { "..x...x...x...x.", "..x...x...x..xx.", "..x.x.x...x...x." },                       // Techno: the offbeat roll
+            { "x..x..x...x..x..", "x..x..x...x.....", "x.....x..x..x..." },                       // Electro: 3-3-2
         };
         if (genre > 0 && genre < (int) bassBars.size() && ! bassBars[(size_t) genre].empty())
         {
@@ -516,6 +522,9 @@ GenreRiffFeel genreRiffFeel (int genre) noexcept
         { 2, 8, 1, 0.90f, 0.78f },   // Neo Soul: rootless 11ths, laid-back swing
         { 3, 2, 1, 0.30f, 0.95f },   // Chill: wide 9ths, long gate
         { 8, 0, 0, 0.10f, 0.22f },   // Dance Stabs: dry upper triads
+        { 7, 0, 0, 0.25f, 0.40f },   // Latin House (row): octave triads, the montuno's short touch
+        { 0, 0, 0, 0.05f, 0.18f },   // Techno (row): a dry close stab, straight
+        { 8, 6, 0, 0.10f, 0.26f },   // Electro House (row): bright upper triads, a little longer
     };
     const int n = (int) (sizeof (feel) / sizeof (*feel));
     if (genre < 0 || genre >= n)
@@ -540,6 +549,9 @@ GenreRiffFeel genreRiffFeel (int genre, std::uint32_t seed) noexcept
         { { 2, 8 }, { 2, 2 }, { 6, 9 }, { 9, 3 } },              // Neo Soul
         { { 3, 2 }, { 3, 4 }, { 9, 2 }, { 2, 8 } },              // Chill
         { { 8, 0 }, { 7, 0 }, { 8, 6 }, { 0, 5 } },              // Dance Stabs
+        { { 7, 0 }, { 7, 1 }, { 0, 1 }, { 8, 1 } },              // Latin House: montuno octave triads and close 7ths
+        { { 0, 0 }, { 8, 0 }, { 4, 0 } },                        // Techno: dry stabs, a quartal colour
+        { { 8, 6 }, { 7, 0 }, { 8, 0 }, { 0, 5 } },              // Electro House
     };
     auto feel = genreRiffFeel (genre);
     if (seed == 0 || genre < 0 || genre >= (int) (sizeof (takes) / sizeof (*takes)))
@@ -557,7 +569,7 @@ GenreRiffFeel genreRiffFeel (int genre, std::uint32_t seed) noexcept
 GroovePattern makeRandomPattern (std::uint32_t seed, float densityIn, int genre)
 {
     // House-family grooves keep the classic loop figures, seed for seed.
-    if (genre <= 0 || genre == 9 || genre == 12 || genre > 12)
+    if (genre <= 0 || genre == 9 || genre == 12 || genre >= numGenreRows)
         return makeRandomPattern (seed, densityIn);
 
     static const char* const soulful[] {
@@ -619,9 +631,27 @@ GroovePattern makeRandomPattern (std::uint32_t seed, float densityIn, int genre)
         "x=== ...x ==== ....", ".... ..x= ==== x...", "x=== .x== .... ....", "...x ==== ..x= ....",
     };
 
+    // The rows past the menu. Latin: the montuno, anticipated offbeats in a two-bar call. Techno: one dry stab on an
+    // offbeat, often less. Electro: syncopated stabs in 3-3-2.
+    static const char* const montuno[] {
+        "x.x. .x.x .x.x .x..", "..x. .x.. x..x ..x.", "x..x ..x. .x.x ..x.", ".x.x .x.. x.x. .x.x",
+        "x.x. .x.x ..x. x.x.", "..x. x.x. .x.. x.x.", "x..x .x.x ..x. .x..", ".x.. x..x .x.x ..x.",
+    };
+    static const char* const techno[] {
+        "..x. .... ..x. ....", "...x .... ..x. ....", "..x. .... .... ..x.", ".... ..x. .... ..x.",
+        "..x. ..x. ..x. ..x.", "...x ..x. ...x ....", "..x. .... ...x ....", ".... ..x. ..x. ....",
+    };
+    static const char* const electro[] {
+        "x..x ..x. ..x. x...", "x... ..x. .x.. ..x.", "..x. .x.. x..x ....", "x..x ..x. x..x ..x.",
+        ".x.. x..x ..x. .x..", "x..x ..x. .... x.x.", "x... x..x ..x. ..x.", "..x. ..x. x..x ..x.",
+    };
+
     std::string right;
     switch (genre)
     {
+        case latinHouseRow: right = twoBars (montuno, 8, seed); break;
+        case technoRow: right = twoBars (techno, 8, seed); break;
+        case electroHouseRow: right = twoBars (electro, 8, seed); break;
         // sixteen one-bar figures per genre (eight before): two from them make the two-bar figure
         case 1: right = twoBars (soulful, 16, seed); break;
         case 2: right = twoBars (deep, 16, seed); break;
@@ -661,7 +691,7 @@ GroovePattern makeRandomPattern (std::uint32_t seed, float densityIn, int genre)
                 right[(size_t) i - 1] = 'x';
             }
         }
-        if (len == 32 && genre != 2 && genre != 11 && answer.chance (0.3) && free (len - 2) && right[(size_t) len - 1] == '.')
+        if (len == 32 && genre != 2 && genre != 11 && genre != technoRow && answer.chance (0.3) && free (len - 2) && right[(size_t) len - 1] == '.')
             right[(size_t) len - 2] = 'x';
     }
 

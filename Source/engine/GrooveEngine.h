@@ -40,6 +40,11 @@ const std::vector<GroovePattern>& groovePatterns();
 /** Genre headings of the groove menu, in display order. */
 const std::vector<const char*>& grooveCategories();
 
+/** Genre rows the riff generator knows beyond the menu's headings (the styles a host arranger adds): 13 Latin
+    House, 14 Techno, 15 Electro House. They have no presets and are not in the groove menu; makeRandomPattern and
+    genreRiffFeel write their own riff and feel. */
+constexpr int latinHouseRow = 13, technoRow = 14, electroHouseRow = 15, numGenreRows = 16;
+
 /** Index of the "Random riff" entry, right after the preset grooves. */
 int randomPatternIndex() noexcept;
 

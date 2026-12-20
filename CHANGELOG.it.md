@@ -6,6 +6,10 @@ Tutte le novità di **Fase Groove Piano**, versione per versione.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e la numerazione
 [Semantic Versioning](https://semver.org/lang/it/).
 
+## [Non ancora rilasciato]
+
+- Il generatore di riff conosce tre righe di genere in più, fuori dal menu dei groove (le usa Fase Groove Arranger): Latin House (montuno di due battute, basso tumbao, triadi in ottava), Techno (uno stab asciutto in levare, basso in levare) ed Electro House (stab e basso in 3-3-2). Il menu e tutti i riff esistenti restano come prima.
+
 ## [0.40.0] — 2026-12-17
 
 - Un riff casuale estrae le sue battute in un ordine fisso, così ogni build suona lo stesso riff con lo stesso seme (le build per macOS suonavano riff diversi da Linux e Windows).

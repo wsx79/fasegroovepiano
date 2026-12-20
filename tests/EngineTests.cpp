@@ -2404,6 +2404,23 @@ int main()
     testStrings();
     testV024Fixes();
 
+    // The riff rows past the menu (Latin House, Techno, Electro House): their own figures and feel, never the
+    // classic house riff of the same seed.
+    for (int row = latinHouseRow; row < numGenreRows; ++row)
+    {
+        int differ = 0;
+        for (std::uint32_t seed = 1; seed <= 24; ++seed)
+        {
+            const auto mine = makeRandomPattern (seed, 0.5f, row);
+            const auto classic = makeRandomPattern (seed, 0.5f);
+            CHECK (std::count_if (mine.rightHand.begin(), mine.rightHand.end(), [] (char c) { return c == 'x' || c == 'X'; }) >= 2);
+            differ += mine.rightHand != classic.rightHand ? 1 : 0;
+        }
+        CHECK (differ >= 20);
+        const auto feel = genreRiffFeel (row), dance = genreRiffFeel (12);
+        CHECK (feel.voicing != dance.voicing || feel.extension != dance.extension || feel.swing != dance.swing || feel.gate != dance.gate);
+    }
+
     if (failures == 0)
         std::printf ("All engine tests passed.\n");
 
