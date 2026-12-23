@@ -26,7 +26,7 @@ your DAW** and play it with your favourite piano, Rhodes or synth.
 
 ## 1. Installation
 
-This guide covers [v0.40.0](https://github.com/wsx79/fasegroovepiano/releases/tag/v0.40.0). The existing controls and their positions are retained; shared buttons, menus and colours have a common style.
+This guide covers [v0.41.0](https://github.com/wsx79/fasegroovepiano/releases/tag/v0.41.0). The existing controls and their positions are retained; shared buttons, menus and colours have a common style.
 
 ### Windows: the installer (easiest)
 
@@ -501,7 +501,8 @@ Everything you save goes into **`Documents/Fase Groove Piano/`**, easy to find a
 the *User pattern*, keeping the chords and everything else. Use it to build your own library of
 grooves and try them on any progression. The plug-in remembers the groove you saved or opened
 last (v2.16, with the project too): the menu offers **Save “its name”** to save over it in one
-click, the list ticks it, and *Save this groove as…* starts with its name.
+click, the list ticks it, and *Save this groove as…* starts with its name and makes a new file with
+the current date and time.
 
 ### STYLE, 🎲 TOTAL and RESET
 
@@ -590,7 +591,10 @@ it comes back when you release (v2.15). If your DAW doesn't handle plug-in resiz
 **Mini window while dragging** off in **OPTIONS → SETTINGS**.
 
 Every dragged clip is also saved in `Documents/Fase Groove Piano/MIDI clips/` with a name describing
-chords, groove, length and BPM, for example `Am9-D9 Soulful Push 4bars 124bpm.mid`.
+chords, groove, length, BPM, **date and time**, for example
+`Piano Main - Am9-D9 Soulful Push 4bars 124bpm 2026-12-23_18-05-42.mid`. The MIDI files, presets and grooves you
+save have the date and time in their names too: if you leave them out, the plug-in adds them. The
+files of one export share the same date.
 
 **Tip:** export *Chords only* and *Bass only* to two different tracks (e.g. a Rhodes and a synth bass).
 

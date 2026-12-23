@@ -718,16 +718,17 @@ juce::Array<juce::File> FaseGroovePianoProcessor::grooveFiles()
 
 bool FaseGroovePianoProcessor::saveGroove (const juce::String& name)
 {
-    const auto clean = juce::File::createLegalFileName (name.trim());
-    if (clean.isEmpty() || ! grooveFolder().createDirectory())
+    const auto legal = juce::File::createLegalFileName (name.trim());
+    if (legal.isEmpty() || ! grooveFolder().createDirectory())
         return false;
+    const auto clean = FaseGroove::FileStamp::add (legal);
 
     const auto s = currentSettings();
     const auto p = sgk::applySegmentOrder (sgk::GrooveEngine::basePattern (s), s.segmentOrder);
 
     juce::XmlElement xml ("FaseGroovePianoGroove");
     xml.setAttribute ("version", 1);
-    xml.setAttribute ("name", name.trim());
+    xml.setAttribute ("name", FaseGroove::FileStamp::without (name.trim()));
     xml.setAttribute ("chords", juce::String (p.rightHand));
     xml.setAttribute ("bass", juce::String (p.leftHand));
     if (hasStepVelocities())
@@ -804,7 +805,7 @@ bool FaseGroovePianoProcessor::savePreset (const juce::String& name)
     presetFolder().createDirectory();
     juce::MemoryBlock data;
     getStateInformation (data);
-    return presetFolder().getChildFile (clean + ".fgp").replaceWithData (data.getData(), data.getSize());
+    return presetFolder().getChildFile (FaseGroove::FileStamp::add (clean) + ".fgp").replaceWithData (data.getData(), data.getSize());
 }
 
 bool FaseGroovePianoProcessor::loadPreset (const juce::File& file)
@@ -2024,6 +2025,7 @@ int FaseGroovePianoProcessor::saveSongSections (const juce::File& folder, ClipPa
 
     const auto settings = currentSettings();
     const auto parts = songArrangementParts();
+    const auto when = juce::Time::getCurrentTime();   // one export, one date
     int written = 0;
     for (int i = 0; i < (int) parts.size(); ++i)
     {
@@ -2034,7 +2036,7 @@ int FaseGroovePianoProcessor::saveSongSections (const juce::File& folder, ClipPa
         const auto name = juce::String (i + 1) + " " + sgk::sectionName ((int) parts[(size_t) i].section);
         const auto midi = midiFromEvents (events, parts[(size_t) i].bars * 4.0, &markers, part, name,
                                           tr (sgk::sectionName ((int) parts[(size_t) i].section)));
-        auto file = folder.getChildFile (juce::File::createLegalFileName (name + " - " + clipFileName (parts[(size_t) i].bars, part)));
+        auto file = folder.getChildFile (FaseGroove::FileStamp::add (juce::File::createLegalFileName (name + " - " + clipName (parts[(size_t) i].bars, part)), when) + ".mid");
         if (writeMidiFileSafely (midi, file))
             ++written;
     }
@@ -2375,7 +2377,7 @@ juce::MidiFile FaseGroovePianoProcessor::createMidiClip (int bars, ClipPart part
 {
     const auto settings = currentSettings();
     const double beats = clipLengthInBars (bars) * 4.0;
-    const auto name = clipFileName (bars, part).upToLastOccurrenceOf (".", false, false);
+    const auto name = clipName (bars, part);
 
     if (bars == songArrangement)
     {
@@ -2502,7 +2504,7 @@ juce::MidiFile FaseGroovePianoProcessor::midiFromEventsAsIs (const std::vector<s
     return file;
 }
 
-juce::String FaseGroovePianoProcessor::clipFileName (int bars, ClipPart part) const
+juce::String FaseGroovePianoProcessor::clipName (int bars, ClipPart part) const
 {
     const auto s = currentSettings();
     auto patternSettings = s;
@@ -2525,7 +2527,12 @@ juce::String FaseGroovePianoProcessor::clipFileName (int bars, ClipPart part) co
     const auto name = instrument + " " + songPart + " - " + chords.joinIntoString ("-") + " " + juce::String (pattern.name) + partName + " " + length
                     + juce::String (clipLengthInBars (bars)) + "bars " + juce::String (juce::roundToInt (exportBpm())) + "bpm";
 
-    return juce::File::createLegalFileName (name) + ".mid";
+    return juce::File::createLegalFileName (name);
+}
+
+juce::String FaseGroovePianoProcessor::clipFileName (int bars, ClipPart part, juce::Time when) const
+{
+    return FaseGroove::FileStamp::add (clipName (bars, part), when) + ".mid";
 }
 
 juce::File FaseGroovePianoProcessor::writeMidiClip (int bars, ClipPart part) const
@@ -2538,7 +2545,7 @@ juce::File FaseGroovePianoProcessor::writeMidiClip (int bars, ClipPart part) con
     return writeMidiFileSafely (createMidiClip (bars, part), file) ? file : juce::File();
 }
 
-juce::File FaseGroovePianoProcessor::writeSongSectionClip (int partIndex, ClipPart part) const
+juce::File FaseGroovePianoProcessor::writeSongSectionClip (int partIndex, ClipPart part, juce::Time when) const
 {
     const auto parts = songArrangementParts();
     if (! juce::isPositiveAndBelow (partIndex, (int) parts.size()) || parts[(size_t) partIndex].bars <= 0)
@@ -2557,8 +2564,9 @@ juce::File FaseGroovePianoProcessor::writeSongSectionClip (int partIndex, ClipPa
     const auto title = part == ClipPart::tracks ? sectionText : instrument + " " + sectionText;
     const auto midi = midiFromEvents (events, section.bars * 4.0, &markers, part, title, sectionText);
 
-    auto file = folder.getChildFile (juce::File::createLegalFileName (title + " - " + juce::String (section.bars) + "bars "
-                                                                      + juce::String (juce::roundToInt (exportBpm())) + "bpm") + ".mid");
+    const auto name = juce::File::createLegalFileName (title + " - " + juce::String (section.bars) + "bars "
+                                                       + juce::String (juce::roundToInt (exportBpm())) + "bpm");
+    auto file = folder.getChildFile (FaseGroove::FileStamp::add (name, when) + ".mid");
     return writeMidiFileSafely (midi, file) ? file : juce::File();
 }
 

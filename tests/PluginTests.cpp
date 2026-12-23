@@ -205,6 +205,89 @@ namespace
         return c;
     }
 
+    // Every file saved or exported has the date and time in its name.
+    void testFileDates()
+    {
+        using P = FaseGroovePianoProcessor;
+        using Stamp = FaseGroove::FileStamp;
+        const juce::Time when (2026, 11, 23, 18, 5, 42, 0, true);
+        const juce::String date = "2026-12-23_18-05-42";
+        CHECK (Stamp::of (when) == date);
+        CHECK (Stamp::add ("My clip", when) == "My clip " + date);
+        CHECK (Stamp::add ("My clip 2025-01-02_03-04-05", when) == "My clip 2025-01-02_03-04-05");   // saved over: the same file
+        CHECK (Stamp::without ("My clip 2025-01-02_03-04-05") == "My clip" && Stamp::without ("My clip") == "My clip");
+        CHECK (Stamp::in ("My clip 2025-01-02").isEmpty());
+        CHECK (Stamp::add (juce::File(), when) == juce::File());
+
+        const auto folder = juce::File::createTempFile ("dates");
+        CHECK (folder.createDirectory());
+        CHECK (Stamp::add (folder.getChildFile ("a.mid"), when) == folder.getChildFile ("a " + date + ".mid"));
+        CHECK (Stamp::addToFolder (folder.getChildFile ("stems v1.2"), when) == folder.getChildFile ("stems v1.2 " + date));
+
+        P p;
+        CHECK (p.clipFileName (1, P::ClipPart::all, when) == p.clipName (1, P::ClipPart::all) + " " + date + ".mid");
+        CHECK (Stamp::in (p.clipFileName (P::songArrangement, P::ClipPart::tracks)).isNotEmpty());
+        CHECK (Stamp::in (p.clipName (1, P::ClipPart::all)).isEmpty());
+
+        // The clip dragged to the DAW, and one section: a date in the file name, not in the track name.
+        const auto clip = p.writeMidiClip (1, P::ClipPart::all);
+        CHECK (clip.existsAsFile() && Stamp::in (clip.getFileName()).isNotEmpty());
+        {
+            juce::FileInputStream in (clip);
+            juce::MidiFile midi;
+            CHECK (in.openedOk() && midi.readFrom (in));
+            for (int t = 0; t < midi.getNumTracks(); ++t)
+                for (const auto* e : *midi.getTrack (t))
+                    if (e->message.isTrackNameEvent())
+                        CHECK (Stamp::in (e->message.getTextFromTextMetaEvent()).isEmpty());
+        }
+        clip.deleteFile();
+        const auto section = p.writeSongSectionClip (1, P::ClipPart::all, when);
+        CHECK (section.existsAsFile() && section.getFileName().endsWith (" " + date + ".mid"));
+        section.deleteFile();
+
+        // One file per section: all with the date of that export, and nothing written elsewhere.
+        const int clipsBefore = P::clipFolder().getNumberOfChildFiles (juce::File::findFiles);
+        const auto sections = folder.getChildFile ("sections");
+        const int written = p.saveSongSections (sections, P::ClipPart::all);
+        juce::StringArray dates;
+        const auto sectionFiles = sections.findChildFiles (juce::File::findFiles, false, "*.mid");
+        for (const auto& f : sectionFiles)
+            dates.addIfNotAlreadyThere (Stamp::in (f.getFileName()));
+        CHECK (written >= 5 && sectionFiles.size() == written);
+        CHECK (dates.size() == 1 && dates[0].isNotEmpty());
+        CHECK (P::clipFolder().getNumberOfChildFiles (juce::File::findFiles) == clipsBefore);
+
+        // Presets and grooves: a new file each time, and the same one when its dated name is saved again.
+        auto named = [] (const juce::Array<juce::File>& files, const juce::String& name)
+        {
+            juce::Array<juce::File> found;
+            for (const auto& f : files)
+                if (f.getFileName().startsWith (name + " ") && Stamp::in (f.getFileName()).isNotEmpty())
+                    found.add (f);
+            return found;
+        };
+        const juce::String name = "zz date test";
+        CHECK (p.savePreset (name) && p.saveGroove (name));
+        const auto presets = named (P::presetFiles(), name), grooves = named (P::grooveFiles(), name);
+        CHECK (presets.size() == 1 && grooves.size() == 1);
+        for (const auto& f : presets)
+        {
+            CHECK (p.savePreset (f.getFileNameWithoutExtension()));
+            CHECK (named (P::presetFiles(), name).size() == 1 && p.loadPreset (f));
+        }
+        for (const auto& f : grooves)
+        {
+            CHECK (p.saveGroove (f.getFileNameWithoutExtension()));
+            CHECK (named (P::grooveFiles(), name).size() == 1 && p.loadGroove (f));
+        }
+        CHECK (! p.savePreset ("  ") && ! p.saveGroove ("  "));   // no name: no file with only a date
+        for (const auto& list : { named (P::presetFiles(), name), named (P::grooveFiles(), name) })
+            for (const auto& f : list)
+                f.deleteFile();
+        folder.deleteRecursively();
+    }
+
     void testMidiExport()
     {
         FaseGroovePianoProcessor p;
@@ -1412,16 +1495,17 @@ namespace
         FaseGroovePianoProcessor p;
         const juce::String name = "zz test groove name";
         CHECK (p.saveGroove (name));
-        CHECK (p.grooveName() == name);
+        const auto saved = p.grooveName();   // with its date: "Save" updates that file
+        CHECK (FaseGroove::FileStamp::without (saved) == name && saved != name);
         juce::MemoryBlock state;
         p.getStateInformation (state);
         FaseGroovePianoProcessor q;
         q.setStateInformation (state.getData(), (int) state.getSize());
-        CHECK (q.grooveName() == name);
+        CHECK (q.grooveName() == saved);
         FaseGroovePianoProcessor r;
-        CHECK (r.loadGroove (FaseGroovePianoProcessor::grooveFolder().getChildFile (name + ".fgg")));
-        CHECK (r.grooveName() == name);
-        FaseGroovePianoProcessor::grooveFolder().getChildFile (name + ".fgg").deleteFile();
+        CHECK (r.loadGroove (FaseGroovePianoProcessor::grooveFolder().getChildFile (saved + ".fgg")));
+        CHECK (r.grooveName() == saved);
+        FaseGroovePianoProcessor::grooveFolder().getChildFile (saved + ".fgg").deleteFile();
     }
     void testSegmentDiceKeepsOthers()
     {
@@ -2185,6 +2269,7 @@ int main (int argc, char** argv)
     testOldAndBrokenStates();
     testPresetFiles();
     testMidiExport();
+    testFileDates();
     testChannelChangeWhilePlaying();
     testRollMatchesPlayback();
     testTransport();

@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "FileStamp.h"
 #include "LinkClient.h"
 #include "LinkFile.h"
 #include "PlayClock.h"
@@ -368,8 +369,11 @@ public:
     juce::File writeMidiClip (int bars, ClipPart part) const;
     /** One section of the song (songArrangementParts()[partIndex]) as a clip, named after it:
         "Piano Intro - ...", "Piano Main groove - ..." (empty file if that section is left out). */
-    juce::File writeSongSectionClip (int partIndex, ClipPart part) const;
-    juce::String clipFileName (int bars, ClipPart part) const;
+    juce::File writeSongSectionClip (int partIndex, ClipPart part, juce::Time when = juce::Time::getCurrentTime()) const;
+    /** The clip's name without date or extension: also the name of its track. */
+    juce::String clipName (int bars, ClipPart part) const;
+    /** The name of its file, with date and time. */
+    juce::String clipFileName (int bars, ClipPart part, juce::Time when = juce::Time::getCurrentTime()) const;
     int clipLengthInBars (int bars) const;
 
     juce::AudioProcessorValueTreeState apvts;

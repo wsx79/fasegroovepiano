@@ -4454,9 +4454,10 @@ FaseGroovePianoEditor::FaseGroovePianoEditor (FaseGroovePianoProcessor& p)
     {
         juce::StringArray files;
         const auto parts = processor.songArrangementParts();
+        const auto when = juce::Time::getCurrentTime();   // one drag, one date
         for (int i = 0; i < (int) parts.size(); ++i)
             if (parts[(size_t) i].bars > 0)
-                if (const auto f = processor.writeSongSectionClip (i, selectedClipPart()); f.existsAsFile())
+                if (const auto f = processor.writeSongSectionClip (i, selectedClipPart(), when); f.existsAsFile())
                     files.add (f.getFullPathName());
         return files;
     };
@@ -4498,7 +4499,7 @@ FaseGroovePianoEditor::FaseGroovePianoEditor (FaseGroovePianoProcessor& p)
                                       auto file = chooser.getResult();
                                       if (file == juce::File())
                                           return;
-                                      file = file.withFileExtension ("mid");
+                                      file = FaseGroove::FileStamp::add (file.withFileExtension ("mid"));
                                       FaseGroovePianoProcessor::writeMidiFileSafely (processor.createMidiClip (FaseGroovePianoProcessor::songArrangement, part), file);
                                   });
     };
@@ -5394,8 +5395,9 @@ void FaseGroovePianoEditor::showGrooveMenu()
 void FaseGroovePianoEditor::saveGrooveAs()
 {
     auto* window = new juce::AlertWindow (tr ("Save groove"), tr ("Name:"), juce::MessageBoxIconType::NoIcon, this);
-    // The name of the groove saved or opened last, ready to save over (or to change).
-    window->addTextEditor ("name", processor.grooveName().isNotEmpty() ? processor.grooveName() : tr ("My groove"));
+    // The name of the groove saved or opened last, for a new file with its own date (Save updates that one).
+    const auto lastName = FaseGroove::FileStamp::without (processor.grooveName());
+    window->addTextEditor ("name", lastName.isNotEmpty() ? lastName : tr ("My groove"));
     if (auto* field = window->getTextEditor ("name"))
         field->selectAll();
     window->addButton (tr ("Save"), 1, juce::KeyPress (juce::KeyPress::returnKey));
@@ -5465,10 +5467,11 @@ void FaseGroovePianoEditor::saveAllParts()
                                                                                           FaseGroovePianoProcessor::ClipPart::bass };
                                   if (processor.isStringsOn())
                                       parts.push_back (FaseGroovePianoProcessor::ClipPart::strings);
+                                  const auto when = juce::Time::getCurrentTime();   // one export, one date
                                   for (int bars : lengths)
                                       for (auto part : parts)
                                       {
-                                          auto file = folder.getChildFile (processor.clipFileName (bars, part));
+                                          auto file = folder.getChildFile (processor.clipFileName (bars, part, when));
                                           FaseGroovePianoProcessor::writeMidiFileSafely (processor.createMidiClip (bars, part), file);
                                       }
 
@@ -5742,7 +5745,7 @@ void FaseGroovePianoEditor::saveClip()
                                   if (file == juce::File())
                                       return;
 
-                                  file = file.withFileExtension ("mid");
+                                  file = FaseGroove::FileStamp::add (file.withFileExtension ("mid"));
                                   FaseGroovePianoProcessor::writeMidiFileSafely (processor.createMidiClip (bars, part), file);
                               });
 }

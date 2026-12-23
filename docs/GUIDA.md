@@ -26,7 +26,7 @@ suonarla col tuo piano, Rhodes o synth preferito.
 
 ## 1. Installazione
 
-Questa guida descrive la [v0.40.0](https://github.com/wsx79/fasegroovepiano/releases/tag/v0.40.0). Controlli e posizioni sono conservati; pulsanti, menu e colori comuni hanno uno stile uniforme.
+Questa guida descrive la [v0.41.0](https://github.com/wsx79/fasegroovepiano/releases/tag/v0.41.0). Controlli e posizioni sono conservati; pulsanti, menu e colori comuni hanno uno stile uniforme.
 
 ### Windows: l'installer (il modo più semplice)
 
@@ -521,7 +521,7 @@ L'elenco la ricarica come *User pattern*, lasciando accordi e tutto il resto com
 costruisci una libreria di groove tuoi da provare su qualsiasi progressione. Il plug-in ricorda
 il groove che hai salvato o aperto per ultimo (v2.16, anche nel progetto): il menu propone **Salva
 “il suo nome”** per sovrascriverlo con un clic, l'elenco lo spunta, e *Salva questo groove come…*
-parte già col suo nome.
+parte già col suo nome e crea un file nuovo con data e ora di adesso.
 
 ### STILE, 🎲 TUTTO e RESET
 
@@ -614,8 +614,10 @@ ridimensionamento dei plug-in, spegni **Finestra mini durante il drag** in **OPZ
 IMPOSTAZIONI**.
 
 Ogni clip trascinata viene salvata anche in `Documenti/Fase Groove Piano/MIDI clips/` con un nome che
-descrive accordi, groove, lunghezza e BPM, per esempio
-`Am9-D9 Soulful Push 4bars 124bpm.mid`.
+descrive accordi, groove, lunghezza, BPM, **data e ora**, per esempio
+`Piano Main - Am9-D9 Soulful Push 4bars 124bpm 2026-12-23_18-05-42.mid`. Data e ora sono anche nei nomi
+dei MIDI, dei preset e dei groove che salvi: se non le scrivi, le aggiunge il plug-in. I file di uno
+stesso export hanno la stessa data.
 
 **Trucco:** esporta *Chords only* e *Bass only* su due tracce diverse (es. un Rhodes e un synth bass).
 

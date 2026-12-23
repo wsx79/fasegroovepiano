@@ -6,8 +6,9 @@ All notable changes to **Fase Groove Piano**, version by version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.41.0] — 2026-12-23
 
+- **Date and time in every file.** Dragged clips, saved MIDI, the whole song, song sections, all parts, presets and grooves have the date and time in their name, for example `Piano Main - Am9-D9 Soulful Push 4bars 124bpm 2026-12-23_18-05-42.mid`. Files of one export share the same date; the name of the track in the DAW stays without it. Files already saved keep their name.
 - The riff generator knows three more genre rows, outside the groove menu (used by Fase Groove Arranger): Latin House (a two-bar montuno, a tumbao bass, octave triads), Techno (one dry offbeat stab, an offbeat bass roll) and Electro House (stabs and bass in 3-3-2). The menu and every existing riff stay as they were.
 
 ## [0.40.0] — 2026-12-17
